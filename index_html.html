@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>공과대학 소식지 - NOVEMBER 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f0f2f5;
+    --panel: #ffffff;
+    --navy: #1e3c72;
+    --navy-soft: #a0b8e0;
+    --ink: #222222;
+    --ink-soft: #555555;
+    --accent: #a6155f;
+    --accent-tint: #fbe9f1;
+    --line: #e0e0e0;
+    --gray-panel: #f8f9fa;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  #newsletter {
+    max-width: 480px;
+    margin: 0 auto;
+    padding-bottom: 44px;
+  }
+
+  .title {
+    padding: 34px 20px 22px;
+    background: var(--navy);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--navy-soft);
+    margin: 0 0 14px;
+  }
+  .title h1 {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .sub_title {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .sub_title span {
+    font-size: 12px;
+    color: var(--navy-soft);
+    line-height: 1.6;
+  }
+
+  .info__wrap { padding: 0 16px; }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 36px 4px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--navy);
+  }
+  h3::before {
+    content: "";
+    width: 4px;
+    height: 17px;
+    background: var(--accent);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  /* News feed */
+  .news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .news-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    background: var(--panel);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(30,60,114,0.04), 0 6px 16px rgba(30,60,114,0.05);
+  }
+  .news-img {
+    margin: 0;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #eee;
+  }
+  .news-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .news-img.fit { aspect-ratio: auto; background: #fff; }
+  .news-img.fit img { height: auto; object-fit: contain; }
+  .news-no {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(166,21,95,0.92);
+    padding: 3px 9px;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+  .news-body {
+    padding: 15px 16px 17px;
+  }
+  .news-tag {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+  .news-body h2 {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.48;
+    margin: 0 0 8px;
+    color: var(--navy);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .news-text {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .news-link {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    padding: 7px 14px;
+    border-radius: 100px;
+  }
+
+  /* Event card */
+  .event-card {
+    background: var(--panel);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(30,60,114,0.04), 0 6px 16px rgba(30,60,114,0.05);
+  }
+  .event-date {
+    background: var(--navy);
+    padding: 16px;
+    text-align: center;
+  }
+  .event-no {
+    display: block;
+    font-size: 10.5px;
+    color: var(--navy-soft);
+    margin-bottom: 4px;
+  }
+  .event-when {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .event-info {
+    padding: 16px 18px 18px;
+  }
+  .event-detail {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 6px;
+    line-height: 1.5;
+  }
+  .event-detail strong {
+    color: var(--ink);
+    font-weight: 700;
+    margin-right: 2px;
+  }
+  .event-highlight {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 10px 0 0;
+    line-height: 1.6;
+  }
+
+  /* Appointments */
+  .appt-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .appt-item {
+    background: var(--gray-panel);
+    border-left: 3px solid var(--accent);
+    padding: 13px 13px 13px 14px;
+    border-radius: 0 8px 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .appt-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .appt-role {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  /* Condolences */
+  .cond-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cond-item {
+    background: var(--gray-panel);
+    border-left: 3px solid #888888;
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+  }
+  .cond-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .cond-detail {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 36px;
+    background: var(--navy);
+    padding: 26px 20px;
+    border-radius: 20px 20px 0 0;
+  }
+  .footer-links {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+  .footer-links a {
+    color: var(--navy-soft);
+    text-decoration: none;
+    font-size: 12.5px;
+    margin: 0 9px;
+  }
+  .footer-links span {
+    color: var(--navy-soft);
+    font-size: 12px;
+  }
+  footer p {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--navy-soft);
+    line-height: 1.8;
+    margin: 0;
+  }
+  footer p a {
+    color: var(--navy-soft);
+  }
+
+  /* Seminars */
+  .sem-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sem-item {
+    background: var(--gray-panel);
+    border-left: 3px solid var(--accent);
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+  }
+  .sem-tag {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+  .sem-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.45;
+    margin: 0 0 6px;
+  }
+  .sem-by {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .event-img { display:block; width:100%; height:auto; border-radius:10px; margin:12px 0 0; }
+  .event-list { margin:8px 0 0; padding:0; list-style:none; }
+  .event-list li { font-size:13px; color:var(--ink-soft); line-height:1.6; padding-left:12px; text-indent:-12px; }
+  .event-list li::before { content:"- "; }
+</style>
+</head>
+<body>
+  <div id="newsletter">
+    <div class="title">
+      <span class="eyebrow">NOVEMBER 2026</span>
+      <h1>공과대학 소식지</h1>
+      <p class="sub_title"><span>미래를 이끄는 대학, Global TOP 100 전북대학교</span><span>Transforming the World for Tomorrow</span></p>
+    </div>
+
+    <div class="info__wrap">
+      <h3>공대소식</h3>
+      <div class="news-list">
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1207?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://www.jbnu.ac.kr/common/file.do?file=R05dDzWlogKPtyjBUO+pyP5fr5TjmbXE3J2XYBbymooHMpxkub51QY3yJuJidOxj" alt="유도현 연구원" loading="lazy" />
+            <span class="news-no">01</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.09 · 수상</span>
+            <h2>유도현 연구원, 나트륨 이온 배터리 연구로 장관상 수상</h2>
+            <p class="news-text">에너지저장 및 변환 연구실(지도교수 서인석) 유도현 박사과정 연구원이 ‘2026년 대한전기학회 전기설비부문회 추계학술대회’에서 차세대 나트륨 이온 배터리 음극 소재의 한계를 극복한 성과를 인정받아 기후에너지환경부 장관상(우수논문상)을 수상했다. 이번 수상은 전북대(유도현, 장규정, 노상원, 서인석), 크레마테크, 한밭대가 공동 참여한 산학연 협력 연구 성과다. 유도현 연구원은 차세대 에너지 저장 장치로 주목받는 ‘나트륨 이온 배터리(Sodium-Ion Battery)’의 상용화 한계를 극복할 핵심 소재 개선 연구를 제시해 국가 에너지·환경 기술 발전에 기여할 우수성을 널리 인정받았다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1209?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://www.jbnu.ac.kr/common/file.do?file=IuyqsEQA9J8TC4c+57k/evJzjfIeZVbJDgQVcpS++CiHOT0MKMLdgGN41UypJm1J" alt="방산AI 아이디어 경진대회" loading="lazy" />
+            <span class="news-no">02</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.09 · 수상</span>
+            <h2>‘방산AI 아이디어 경진대회’ 통해 미래 방산 핵심인재 양성</h2>
+            <p class="news-text">전북대학교 방산AI부트캠프사업단(단장 이대규)이 방위산업과 인공지능(AI) 기술을 융합한 창의적인 아이디어 발굴을 위해 ‘2026 전북대학교 총장배 방산AI 아이디어 경진대회’를 개최하며 미래 방위산업을 이끌어갈 핵심 인재 양성에 나섰다. 전북대는 방산AI부트캠프사업단과 제58대 전심 총학생회가 공동 주최한 이번 경진대회를 10월 30일(금) 교내 학생타운 민주강당에서 성황리에 개최했다고 밝혔다. 이번 대회는 ‘방위산업의 혁신과 발전을 위한 AI·거대언어모델(LLM) 활용 아이디어’를 주제로, 학생들이 첨단 AI 기술을 활용해 방위산업 분야의 다양한 문제를 탐색하고 창의적인 해결방안을 제시할 수 있도록 마련됐다. 대회에는 전북대학교 재학생으로 구성된 총 13개 팀이 참가 신청했으며, 예선 서류심사를 거쳐 최종 8개 팀이 본선에 진출했다. 본선 진출팀들은 사전교육과 팀별 아이디어 개발 과정을 통해 구체화한 방산AI 아이디어를 발표하며 열띤 경연을 펼쳤다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1211?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://www.jbnu.ac.kr/common/file.do?file=3VFcDIrjXenYUcs0/IIAozP9SlB/49B9LxEwQwG2aE2cK1+EbbbzEKaxGAB81S+A" alt="송성미 박사" loading="lazy" />
+            <span class="news-no">03</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.09 · 임용</span>
+            <h2>송성미 박사(바이오메디컬공학부 졸업), 미국 UCF 조교수 임용</h2>
+            <p class="news-text">바이오메디컬공학부 동문 송성미 박사가 미국 센트럴플로리다대학교(University of Central Florida·UCF) 조교수로 임용됐다. 송 박사는 2007년 전북대 바이오메디컬공학부에 입학해 공학적 기초를 다졌으며, 2014년 전북대 대학원 헬스케어공학과에 진학해 바이오메디컬·재활공학 분야의 연구 경험을 쌓았다. 이후 미국 텍사스 A&amp;M대학교(Texas A&amp;M University)에서 운동신경과학(Motor Neuroscience) 분야 박사학위를 취득하며 전문성을 넓혔다. 이번 임용은 전북대에서 학부와 대학원 과정을 통해 성장한 동문이 미국 대학의 연구·교육 무대로 진출했다는 점에서 의미가 있다. 특히 공학과 헬스케어 분야의 융합 연구 경험을 바탕으로 진로를 확장한 사례로, 관련 분야의 연구자를 꿈꾸는 후배들에게도 좋은 본보기가 될 것으로 기대된다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1214?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://www.jbnu.ac.kr/common/file.do?file=3VFcDIrjXenYUcs0/IIAo/yvr/qXtsUl08gGEu2ccz8H+jed51pp52JbkGjs9LQp" alt="이민욱 대학원생" loading="lazy" />
+            <span class="news-no">04</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.09 · 연구 성과</span>
+            <h2>이민욱 대학원생, 탄소 감축 후에도 남는 극한강수 위험 규명</h2>
+            <p class="news-text">대기 중 이산화탄소 농도를 과거 수준으로 낮추더라도 우리나라를 포함한 동아시아의 극한강수 강도와 발생 빈도는 이전 상태로 완전히 돌아오지 않을 수 있다는 연구 결과가 나왔다. 전북대학교 기후환경에너지융합학과 이민욱 대학원생(박종연 교수 연구팀)은 기후모델을 활용해 탄소 감축 경로에 따른 동아시아 극한강수 변화를 분석하고, 그 결과를 국제학술지 ‘네이처 커뮤니케이션즈(Nature Communications)’에 제1저자로 발표했다. 이번 연구는 이산화탄소 농도가 증가했다가 다시 낮아지는 과정에서 극한강수가 어떻게 변하는지에 주목했다. 분석 결과, 이산화탄소 농도가 이전 수준으로 낮아져도 동아시아의 극한강수 강도와 발생 빈도가 완전히 회복되지 않을 수 있는 것으로 나타났다. 특히 탄소 감축을 늦게 시작하고 감축 속도가 느릴수록 이러한 현상이 뚜렷했다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1217?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://www.jbnu.ac.kr/common/file.do?file=R05dDzWlogKPtyjBUO+pyGqQQSIiRMhzdBTK0i8lyiVOlOFnUyYuDr8B5RCEJnv7" alt="한규현 석사과정생" loading="lazy" />
+            <span class="news-no">05</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.09 · 장학</span>
+            <h2>한규현 석사과정생, ‘아름다운환경 장학금’ 장학생 선정</h2>
+            <p class="news-text">기후환경에너지융합학과 한규현 석사과정생(지도교수 진성욱)이 아름다운환경건설(주)에서 후원하고 한국지하수토양환경학회가 수여하는 ‘아름다운환경 장학금’의 장학생으로 선정되었다. ‘아름다운환경 장학금’은 토양지하수환경 전문기업인 아름다운환경건설(주)의 후원으로 운영되는 장학 프로그램으로, 토양지하수환경 분야의 미래를 이끌어갈 우수한 인재를 발굴하고 지원하기 위해 마련된다. 이를 통해 관련 분야의 연구 활동을 장려하고, 차세대 환경 전문인력의 성장과 학문적 발전을 지원하는 데 목적이 있다. 한규현 석사과정생은 토양지하수환경 분야에서의 우수한 연구 성과와 독창적인 연구 역량을 인정받아 이번 장학생으로 선정되었다. 앞으로도 관련 분야의 전문 지식과 연구 경험을 바탕으로 연구 역량을 더욱 발전시키고, 지속적인 연구 활동을 통해 토양지하수환경 분야의 학문적 발전에 기여할 계획이다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1218?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://www.jbnu.ac.kr/common/file.do?file=R05dDzWlogKPtyjBUO+pyPc/7Sj47I4xVO68P4J23OE1L/05pNONKykyF7jTEWJI" alt="환경공학과" loading="lazy" />
+            <span class="news-no">06</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.09 · 선정</span>
+            <h2>환경공학과, 세계 대학평가서 '거점국립대 1위'</h2>
+            <p class="news-text">환경공학과가 2026년 발표된 US News와 QS 세계대학 학문분야별 평가에서 모두 국가거점국립대 1위에 오르며 국제적인 연구 경쟁력을 인정받았다. 전북대 환경공학과는 US News 2026–2027 환경공학 분야 평가에서 세계 공동 137위, 국내 5위를 기록했다. 전년보다 세계 순위가 29계단 상승했으며, 3년 연속 국내 5위와 거점국립대 1위를 유지했다. QS 2026 환경과학 분야 평가에서도 세계 251~300위권, 국내 공동 8위로 거점국립대 가운데 가장 높은 평가를 받았다. US News는 논문 수와 피인용 영향력, 고피인용 논문 비율, 국제 공동연구 등 연구 지표를 중심으로 평가한다. QS는 연구성과에 학계와 기업의 평판 등을 종합해 순위를 산정한다. 서로 다른 평가체계에서 나란히 거점국립대 최상위에 오른 것은 연구성과와 대외 인정을 함께 쌓아온 결과라는 점에서 의미가 있다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1205?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://www.jbnu.ac.kr/common/file.do?file=YcCdyJSK7AsWqSDfTAhA67vcZAD7f4jKQo6wnyCRzQZrwAL9uu2Ha8dT0J6YCpOr" alt="신지민 대학원생" loading="lazy" />
+            <span class="news-no">07</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.10 · 수상</span>
+            <h2>신지민 대학원생, JRPR 우수논문상 수상</h2>
+            <p class="news-text">플라즈마및양자빔응용공학과 신지민 대학원생(석·박사통합과정, 지도교수 서희)이 방사성동위원소 함유 소비자 제품의 국내외 특별규제면제 기준을 비교한 연구로 국제학술지 『Journal of Radiation Protection and Research(JRPR)』 우수논문상을 수상했다. 대한방사선방어학회가 수여하는 이 상은 최근 3년간 JRPR에 게재된 논문 가운데 우수한 연구성과를 선정해 시상한다. 신지민 대학원생의 논문은 이공학 분야 우수논문으로 선정됐다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1206?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://www.jbnu.ac.kr/common/file.do?file=k1e5qc6S4AfijVXffWimisHq13WEGQXRhV4LnsIkN52v9QH7ufN+sKxAN1GqKshd" alt="안정현·조민재 학부연구생" loading="lazy" />
+            <span class="news-no">08</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.12 · 수상</span>
+            <h2>안정현·조민재 학부연구생, 전기학회 우수논문상 수상</h2>
+            <p class="news-text">전자공학부 박시웅 교수 연구실(지능형 광무선통신 시스템 연구실) 소속 안정현, 조민재 학부연구생(3년)이 지난 최근 개최된 '2026년 대한전기학회 전기물성·응용부문회 추계학술대회'에서 우수논문상을 수상했다. 대한전기학회는 1947년 창립되어 1만 7천여 명의 회원을 보유한 국내 전기·전자 분야 권위와 역사를 자랑하는 학회다. 두 학생은 이번 학술대회에서 ‘전력설비 통신망의 강우 환경 대응을 위한 자유공간 광통신 빔 발산 특성 연구’를 주제로 포스터 발표를 진행하여 연구의 깊이와 우수성을 인정받았다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1212?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://www.jbnu.ac.kr/common/file.do?file=vwfCaX/OqJzcjT/Cxt0NKj8RZ49JecPKASfHfGTLmS4bt7GSWkv/anMVjm7ibPfF" alt="송유훈·온초영 대학원생" loading="lazy" />
+            <span class="news-no">09</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.12 · 수상</span>
+            <h2>송유훈·온초영 대학원생, 전기학회 우수논문상 수상</h2>
+            <p class="news-text">전기공학과 전력망연구실 송유훈 박사과정생과 온초영 석사과정생(지도교수 국경수)이 최근 제주 쉐라톤호텔에서 열린 ‘대한전기학회 전력기술부문회 2026년도 정기총회 및 추계학술대회’에서 각각 우수논문상을 받았다. 송유훈 박사과정생은 ‘중앙계약시장 ESS의 충전제어에 따른 호남지역 태양광발전 출력제어 완화 효과 분석’을 주제로 연구 성과를 발표했다. 에너지저장장치(ESS)의 충전을 제어해 호남지역 태양광발전의 출력을 제한하는 상황을 얼마나 줄일 수 있는지 분석한 연구다. 또한 온초영 석사과정생은 ‘EnergyPlus 기반 극한환경 BESS 열관리 보조전력을 고려한 주파수응답 분석’으로 수상했다. 극한환경에서 배터리 에너지저장장치(BESS)의 온도를 관리하는 데 필요한 보조전력을 고려해 전력계통의 주파수 변화에 대한 응답 특성을 분석했다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1215?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://www.jbnu.ac.kr/common/file.do?file=vwfCaX/OqJzcjT/Cxt0NKjkpEu24YcAJ1FfWjL0RaEEH7sGqf19uUgMNmpLwcNa7" alt="이의종 박사과정생" loading="lazy" />
+            <span class="news-no">10</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.12 · 수상</span>
+            <h2>이의종 박사과정생, 지질학회 학생우수논문발표자상 수상</h2>
+            <p class="news-text">환경에너지융합학과 이의종 박사과정생(지도교수 서인아)이 대한지질학회가 주관한 ‘2026년도 추계지질과학연합학술대회’에서 구두발표 부문 학생우수논문발표자상을 받았다. 이 대학원생은 ‘입도 프록시를 이용한 북서태평양 심해저 표층퇴적물 내 희토류 농집의 물리화학적 기작’을 주제로 심해저 퇴적물에 희토류 원소가 모이는 현상을 퇴적물 입자 크기와 연결해 해석한 연구로 높은 평가를 받았다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1216?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://www.jbnu.ac.kr/common/file.do?file=63wLb2Abdvi3tu2PU6MbG6Nm7EBe76JT2tq1LCr+cSrhShaCgGWdbwMC/4x18PSp" alt="조재혁 교수" loading="lazy" />
+            <span class="news-no">11</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.12 · 의견 제시</span>
+            <h2>조재혁 교수, 병원 주도 의료 AI 구축 방향 제시</h2>
+            <p class="news-text">조재혁 교수(소프트웨어공학과)가 최근 한양대학교병원에서 열린 ‘2026 정보관리부·의료정보연구센터 공동 심포지엄’에서 의료진의 판단을 돕고 병원이 데이터와 운영을 직접 관리하는 의료 AI 구축 방향을 제시했다. 이번 심포지엄에서는 AI 도입 전략과 임상 활용 경험, 연구 사례 등이 공유됐다. 조 교수는 ‘의료AI 연구에서 적용 방법과 활용 사례’를 주제로 감염병 환자 정보연계 통합관리 시스템 ‘MedShare’의 개발 경험과 의료 현장에 필요한 기술·운영 과제를 소개했다. 조 교수는 의료 AI가 영상 판독이나 질환 예측 등 개별 작업을 넘어 다양한 정보를 종합해 의사결정을 지원하는 방향으로 발전하고 있다고 설명했다. 스스로 작업을 계획하고 도구를 활용하는 ‘에이전틱 AI’와 신경망의 패턴 인식에 규칙 기반 추론을 결합한 ‘뉴럴심볼릭 AI’를 소개하며, 환자의 상태와 임상적 맥락을 함께 고려하는 기술의 가능성을 짚었다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1221?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/a332b0c3-d227-4865-8b40-ff9979bbdc4e.png" alt="이치호 교수" loading="lazy" />
+            <span class="news-no">12</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.13 · 규명</span>
+            <h2>이치호 교수, 이산화탄소 전환 촉매 작동 원리 규명</h2>
+            <p class="news-text">이치호 교수(공과대학 화학공학부)가 미국 연구진과 함께 이산화탄소를 유용한 화학 원료로 바꾸는 열촉매를 개발하고, 우수한 성능을 내는 원리를 원자 수준에서 규명했다. 이 교수는 미국 스토니브룩대학교 김태진 교수팀, 브룩헤이븐 국립연구소와의 국제 공동연구에 제1저자로 참여해 원자 수준 시뮬레이션을 수행하며 촉매의 합성과 작동 원리를 밝혀냈다. 이번 성과는 화학공학 분야 국제학술지인 『Applied Catalysis B: Environment and Energy』 온라인 최신호에 게재됐다. 연구팀은 이산화탄소를 연료와 화학제품의 원료로 쓰이는 일산화탄소로 전환하는 ‘역수성가스전환 반응’에 주목했다. 이산화탄소는 화학적으로 안정해 반응을 유도하기 어려워, 반응을 효과적으로 촉진하면서 고온에서도 성능을 유지하는 촉매가 필요하다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1222?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/95d38ac6-ccc6-4d97-bf90-4355a74b7d41.png" alt="유기소재섬유공학 김민석 학부생" loading="lazy" />
+            <span class="news-no">13</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.13 · 연구 성과</span>
+            <h2>유기소재섬유공학 김민석 학부생, 국제 저명 학술지 단독 1저자 '화제'</h2>
+            <p class="news-text">유기소재섬유공학과 학부생이 지역 온실의 열관리 문제를 개선하는 연구 성과를 국제 저명 학술지에 단독 제1저자로 게재해 화제다. 화제의 주인공은 유기소재섬유공학과 4학년 김민석 학생(사진). 김건우 교수 연구팀의 학부 연구생으로 참여하며 쌓은 역량을 바탕으로, 지역사회 문제를 해결할 소재 기술을 개발해 국제 학술무대에서 연구 성과를 인정받았다. 김 학부생은 식물의 광합성에 필요한 빛은 통과시키면서 불필요한 빛을 열로 전환하고, 표면의 김서림까지 억제하는 기능성 필름을 개발했다. 이 연구는 소재 분야 국제 저명 학술지인 『Journal of Materials Chemistry A』에 게재됐다. 논문 제목은 ‘Spectrally engineered photosynthetically transparent anti-fog film for plant thermal comfort’다. 이번 성과는 학부생이 연구 주제 설정부터 소재 개발과 특성 평가, 실제 식물 재배 실험, 논문 작성까지 주도적으로 수행해 이뤄냈다는 점에서 주목된다. 대학원생에게도 쉽지 않은 국제 저명 학술지 논문 게재를 단독 제1저자로 이끌며 독립적인 연구 역량을 보여준 것이다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1223?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/a07a8dcf-3318-43fc-a55f-3647760be456.png" alt="라용호 교수팀" loading="lazy" />
+            <span class="news-no">14</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.17 · 연구 성과</span>
+            <h2>라용호 교수팀, 반도체 기술 상위 5% 학술지 하루 2편 동시 게재</h2>
+            <p class="news-text">라용호 교수(신소재공학부 정보소재공학전공·대학원 전자정보재료공학과) 연구팀이 빛을 이용해 물에서 수소를 생산하는 반도체 전극의 효율과 내구성을 높인 연구 성과를 국제학술지에 잇달아 발표했다. 연구팀은 최근 학술지인용보고서(JCR) 기준 해당 분야 상위 3.4%인 『Carbon Energy, IF 21.4』와 상위 4.2%인 『Advanced Functional Materials, IF 19.9』에 논문을 동시에 게재했다. 이에 앞서서는 해당 분야 상위 17%인 『Journal of Materials Chemistry A, IF 9.2』에도 논문을 발표하는 등 최근 국제학술지에 연구 성과 3편을 선보였다. 특히 오정균 박사과정생은 세 편에, 바가바스 찬드란 박사는 두 편에 제1저자 또는 공동제1저자로 참여했다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1224?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/99008a03-3982-4eba-a75d-e1a408f5616b.png" alt="임형석 학부생" loading="lazy" />
+            <span class="news-no">15</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.18 · 수상</span>
+            <h2>임형석 학부생, 한국원자력학회 우수포스터상 수상</h2>
+            <p class="news-text">양자시스템공학과 임형석 학부생(2년)이 새만금 에너지 클러스터의 원자력 통합 에너지 시스템과 수소 생산을 연계한 운전 방식을 연구해 한국원자력학회 우수포스터상을 수상했다. 김지용 교수의 지도를 받으며 학부연구생으로 활동하고 있는 임 학생은 최근 경주 화백컨벤션센터에서 열린 ‘2026년 한국원자력학회 추계학술발표회’에서 이 같은 연구 성과를 발표했다. 이번 연구는 새만금 에너지 클러스터의 원자력 통합 에너지 시스템과 수소 병합 운전을 모델링하고 분석한 것으로, 원자로 시스템 기술 분야 우수포스터로 선정됐다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1225?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/2fd49828-a843-4883-800b-2b4dd689c92d.png" alt="박동준 교수팀" loading="lazy" />
+            <span class="news-no">16</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.18 · 수상</span>
+            <h2>박동준 교수팀, ‘2026 R&amp;D 커리어랩’ 우수상 수상</h2>
+            <p class="news-text">박동준 교수(반도체화학공학부)가 이끄는 나노바이오시스템연구실(Nanobiosystem Laboratory)이 국가과학기술인력개발원(KIRD) 주관 ‘2026년 R&amp;D 커리어랩 펠로우십–미래 의사과학자 챌린지 트랙’에서 우수상을 수상했다. 이번 수상은 인공지능(AI) 기반 첨단 바이오기술과 의학을 접목한 융합연구를 통해 의과대학 학생들의 연구역량을 강화하고, 미래 의사과학자 양성에 기여한 성과를 인정받은 결과다. 시상식은 지난 10월 31일 한국과학기술원(KAIST) 학술문화관에서 열린 최종 성과발표회에서 진행됐다. 이번 프로그램에는 박동준 교수를 연구책임자로 반도체화학공학부 정승우 석박사통합과정 학생이 연구멘토로 참여했으며, 전북대 의과대학 오재용·전종웅 학생이 약 4개월간 융합연구를 수행했다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1226?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/d9ac2eb3-e130-4c5f-8f77-f043f465322b.png" alt="전북대·교통대 연구팀" loading="lazy" />
+            <span class="news-no">17</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.20 · 연구 성과</span>
+            <h2>전북대·교통대 연구팀, 오가노이드 배양용 소재 국산화</h2>
+            <p class="news-text">우리대학교와 한국교통대학교 공동연구팀이 수입에 의존해 온 오가노이드 배양 지지체를 대체할 복합 하이드로젤을 국산화하고, 이를 활용해 간 기능이 향상된 오가노이드를 배양하는 데 성공했다. 우리대학 기계설계공학부 생체재료 &amp; 메카노바이올로지 연구실 고성원 박사는 가톨릭대 이상지 박사, 한국교통대 정근재 교수 연구팀과 함께 식물 유래 셀룰로스 나노섬유와 사람 피부 유래 탈세포화 세포외기질(dECM)을 결합한 복합 하이드로젤을 개발했다. 이번 연구 성과는 생체재료 분야 국제학술지 『Biomaterials Research』 2026년 최신호에 온라인 게재됐다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1227?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img fit">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/49fc33fb-9679-44d5-b23c-85ff794b8836.png" alt="강진혁 대학원생" loading="lazy" />
+            <span class="news-no">18</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.23 · 선정</span>
+            <h2>강진혁 대학원생, ‘한·캐나다 이공계 연수’ 선정</h2>
+            <p class="news-text">우리대학교 유기소재섬유공학과 강진혁 대학원생(석·박사통합과정)이 한국연구재단의 ‘한-캐나다 이공계 대학원생 연수프로그램’에 선정돼 캐나다 토론토대학교에서 5개월간 공동연구를 수행한다. 올해 ‘대학원 대통령 과학장학금’ 수혜자로 선정된 데 이어 이번 국제 연수프로그램에도 이름을 올리며 차세대 친환경 소재·에너지 분야 연구자로서 역량을 인정받았다. 강 대학원생은 지도교수인 전북대 남창우 교수, 토론토대 재료공학과 유선문 교수와 함께 ‘전기화학-AI 융합 기반 수소이온 저장·방출 예측 및 24시간 수분기반 발전 시스템 개발’ 연구를 진행한다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news/detail/1228?cgIdx=97&amp;type=photoboard&amp;orderYn=Y&amp;pwdYn=N&amp;targetYn=N" class="news-card" target="_blank" rel="noopener">
+          <figure class="news-img fit">
+            <img src="https://eng.jbnu.ac.kr/api/data/img/39/b92695e1-28ab-4c5b-8173-962b7baa14a9.png" alt="허 근 교수 연구팀" loading="lazy" />
+            <span class="news-no">19</span>
+          </figure>
+          <div class="news-body">
+            <span class="news-tag">2026.11.24 · 개발</span>
+            <h2>허 근 교수 연구팀, AI 반도체용 ‘초저전력 인공시냅스 소자’ 개발</h2>
+            <p class="news-text">우리대학교 반도체화학공학부 차세대메모리연구실 김현수 석·박사통합과정생과(지도교수 허 근) 국립경국대학교 장현식 교수(전 반도체과학기술학과 연구교수)가 참여한 공동연구팀이 차세대 인공지능(AI) 반도체의 고질적인 문제인 전력 소비와 집적 한계를 극복할 수 있는 초저전력 인공시냅스 소자 기술을 개발했다. AI 기술이 고도화됨에 따라 기존 컴퓨팅 시스템의 데이터 처리 지연(폰 노이만 병목현상)은 물론, 막대한 전력 소모와 고집적화 공정 시 발생하는 열적 한계가 주요 기술적 난제로 꼽혀왔다. 연구팀은 저온 공정과 다층 적층에 유리한 강유전 고분자 소재 기반의 뉴로모픽 소자를 활용해 이러한 한계를 돌파했다. 구체적으로 P(VDF-TrFE) 기반 게이트 절연체에 금속 이온을 도입해 강유전상의 결정화를 촉진함으로써 한층 향상된 인공시냅스 동작 특성을 구현하는 데 성공했다.</p>
+            <span class="news-link">자세히 보기 →</span>
+          </div>
+        </a>
+      </div>
+
+      <h3>공학교육인증</h3>
+      <div class="event-card">
+        <div class="event-date">
+          <span class="event-no">No. 01</span>
+          <span class="event-when">11/05(목)</span>
+        </div>
+        <div class="event-info">
+          <p class="event-detail"><strong>장소:</strong> 공과대학 8호관 205호</p>
+          <p class="event-detail"><strong>주최/주관:</strong> 공학교육혁신센터</p>
+          <p class="event-detail"><strong>참가대상:</strong> 전북대 공학교육혁신센터 컨소시엄 참여대학 캡스톤디자인 팀(총 12팀)</p>
+          <p class="event-highlight">&lt;2026 전북대 컨소시엄 창의적 종합설계 경진대회&gt;</p>
+          <ul class="event-list">
+            <li>전국 캡스톤디자인 경진대회 예선 심사</li>
+            <li>2026 공학페스티벌 ‘창의적 종합설계 경진대회’ 본선추천팀 선발</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>JIANT-IT 인력양성 세미나</h3>
+      <div class="sem-list">
+          <div class="sem-item">
+            <span class="sem-tag">No.01 · 11/05 (15-16시) · ZOOM</span>
+            <p class="sem-title">고집적 반도체향 배선소재 및 공정기술</p>
+            <p class="sem-by">이기영 (교수) | 홍익대학교</p>
+          </div>
+          <div class="sem-item">
+            <span class="sem-tag">No.02 · 11/05 (16-17시) · ZOOM</span>
+            <p class="sem-title">MAHANA: Multi-level AI with Human-in-the-loop for Advanced Nuclear system Analysis</p>
+            <p class="sem-by">전준구 (교수) | 포스텍</p>
+          </div>
+          <div class="sem-item">
+            <span class="sem-tag">No.03 · 11/12 (17-18시) · ZOOM</span>
+            <p class="sem-title">미디어 분야 연구과제와 국책연구소의 역할</p>
+            <p class="sem-by">손정우 (책임연구원) | ETRI</p>
+          </div>
+          <div class="sem-item">
+            <span class="sem-tag">No.04 · 11/19 (15-16시) · ZOOM</span>
+            <p class="sem-title">Building Sim-Ready 3D Worlds from Visual Observations</p>
+            <p class="sem-by">성홍제 (조교수) | 서울시립대학교</p>
+          </div>
+          <div class="sem-item">
+            <span class="sem-tag">No.05 · 11/19 (16-17시) · ZOOM</span>
+            <p class="sem-title">AI-sensor research in European laboratories</p>
+            <p class="sem-by">성백경 (Project Leader) | KIST Europe Forschungsgesellschaft mbH</p>
+          </div>
+          <div class="sem-item">
+            <span class="sem-tag">No.06 · 11/26 (17-18시) · ZOOM</span>
+            <p class="sem-title">주행환경 인식을 위한 카메라/LiDAR 보정 및 멀티센서 데이터 융합</p>
+            <p class="sem-by">최연규 (조교수) | 금오공대</p>
+          </div>
+      </div>
+
+      <h3>겸무발령 및 위원임명</h3>
+      <div class="appt-list">
+          <div class="appt-item">
+            <span class="appt-name">교수 백기태</span>
+            <span class="appt-role">글로컬자원순환환경교육연구단장</span>
+          </div>
+          <div class="appt-item">
+            <span class="appt-name">조교수 노현민</span>
+            <span class="appt-role">전북RICE지능화혁신연구센터 지능화교육연구부장</span>
+          </div>
+          <div class="appt-item">
+            <span class="appt-name">부교수 조해성</span>
+            <span class="appt-role">항공우주공학과 AI코디네이터</span>
+          </div>
+          <div class="appt-item">
+            <span class="appt-name">조교수 김성준</span>
+            <span class="appt-role">항공우주공학과 영어강의 코디네이터</span>
+          </div>
+          <div class="appt-item">
+            <span class="appt-name">교수 박재병</span>
+            <span class="appt-role">산학협력센터 부센터장</span>
+          </div>
+          <div class="appt-item">
+            <span class="appt-name">교수 이지훈</span>
+            <span class="appt-role">JIANT-IT인력양성사업단장</span>
+          </div>
+          <div class="appt-item">
+            <span class="appt-name">교수 유연태</span>
+            <span class="appt-role">스마트전자정보소재인재양성팀장</span>
+          </div>
+          <div class="appt-item">
+            <span class="appt-name">부교수 박상호</span>
+            <span class="appt-role">산학협력센터 운영위원회 위원</span>
+          </div>
+          <div class="appt-item">
+            <span class="appt-name">부교수 이동휘</span>
+            <span class="appt-role">기계시스템공학부 영어강의 코디네이터</span>
+          </div>
+          <div class="appt-item">
+            <span class="appt-name">교수 김대석</span>
+            <span class="appt-role">지식재산권심의위원회</span>
+          </div>
+          <div class="appt-item">
+            <span class="appt-name">교수 이태한</span>
+            <span class="appt-role">지식재산권심의위원회</span>
+          </div>
+          <div class="appt-item">
+            <span class="appt-name">교수 문세연</span>
+            <span class="appt-role">지식재산권심의위원회</span>
+          </div>
+          <div class="appt-item">
+            <span class="appt-name">교수 민지호</span>
+            <span class="appt-role">지식재산권심의위원회</span>
+          </div>
+      </div>
+
+      <h3>경조사 알림</h3>
+      <div class="cond-list">
+        <div class="cond-item">
+          <p class="cond-title">토목공학과 박영기 교수 자녀 결혼</p>
+          <p class="cond-detail">일시 : 2026년 11월 15일(일) 오후 12시<br>장소 : 거창 창포원 문화광장</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="https://eng.jbnu.ac.kr" target="_blank" rel="noopener">홈페이지</a><span>|</span>
+        <a href="https://eng.jbnu.ac.kr/eng/39/news" target="_blank" rel="noopener">공대뉴스</a><span>|</span>
+        <a href="https://eng.jbnu.ac.kr/eng/40/info" target="_blank" rel="noopener">소식지</a>
+      </div>
+      <p>전북대학교 공과대학 | <a href="https://www.eng.jbnu.ac.kr" target="_blank" rel="noopener">www.eng.jbnu.ac.kr</a><br>전북 전주시 덕진구 백제대로 567</p>
+    </footer>
+  </div>
+</body>
+</html>
